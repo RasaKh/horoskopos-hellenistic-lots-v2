@@ -1,0 +1,59 @@
+"""
+This file is part of immanuel - (C) The Rift Lab
+Author: Robert Davies (robert@theriftlab.com)
+
+
+This module calculates solar returns and secondary progressions.
+
+"""
+
+from horoskopos._swe import fork as swe
+from horoskopos._vendor.immanuel.const import calc, chart, motions
+from horoskopos._vendor.immanuel.tools import date, orbit, sweph
+
+JD = 0
+ARMC = 1
+
+
+def solar_return(jd: float, year: int) -> float:
+    """Returns the Julian date of the given year's solar return."""
+    dt = date.to_datetime(jd)
+    year_diff = year - dt.year
+    sr_jd = jd + year_diff * calc.YEAR_DAYS
+    natal_sun = sweph.planet(chart.SUN, jd)
+    while True:
+        sr_sun = sweph.planet(chart.SUN, sr_jd)
+        distance = swe.difdeg2n(natal_sun["lon"], sr_sun["lon"])
+        if abs(distance) <= calc.MAX_ERROR:
+            break
+        sr_jd += distance / sr_sun["speed"]
+    return sr_jd
+
+
+def progression(jd: float, lat: float, lon: float, pjd: float, method: int) -> tuple:
+    """Returns the progressed Julian date and MC right ascension."""
+    year_days = orbit.solar_year_length(jd)
+    years = (pjd - jd) / year_days
+    progressed_jd = jd + years
+    match method:
+        case calc.DAILY_HOUSES:
+            progressed_armc_lon = sweph.angle(
+                chart.ARMC, progressed_jd, lat, lon, chart.EQUAL
+            )["lon"]
+        case calc.NAIBOD:
+            natal_armc = sweph.angle(chart.ARMC, jd, lat, lon, chart.EQUAL)["lon"]
+            progressed_armc_lon = swe.degnorm(
+                natal_armc + years * motions.MEAN_MOTIONS[chart.SUN]
+            )
+        case calc.SOLAR_ARC:
+            natal_mc = sweph.angle(chart.MC, jd, lat, lon, chart.EQUAL)
+            natal_sun = sweph.planet(chart.SUN, jd)
+            progressed_sun = sweph.planet(chart.SUN, progressed_jd)
+            distance = swe.difdeg2n(progressed_sun["lon"], natal_sun["lon"])
+            obliquity = sweph.true_earth_obliquity(progressed_jd)
+            progressed_armc_lon = swe.cotrans(
+                (natal_mc["lon"] + distance, 0, 1), -obliquity
+            )[0]
+        case _:
+            raise ValueError("Invalid progression method.")
+    return progressed_jd, progressed_armc_lon

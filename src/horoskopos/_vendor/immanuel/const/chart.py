@@ -1,0 +1,248 @@
+"""
+This file is part of immanuel - (C) The Rift Lab
+Author: Robert Davies (robert@theriftlab.com)
+
+
+Defines indices for the main chart objects supported by pysweph,
+along with custom-calculated objects based on pysweph. These
+constants are mainly used by the sweph and ephemeris modules.
+
+"""
+
+""" Determine object type by dividing index by this. Since asteroids are passed
+by number, this must be higher than the highest-numbered asteroid. """
+TYPE_MULTIPLIER = 1_000_000
+
+""" Supported chart types. """
+NATAL = 1
+SOLAR_RETURN = 2
+PROGRESSED = 3
+COMPOSITE = 4
+TRANSITS = 5
+
+""" Subject time statuses. """
+TIME_KNOWN = 1
+TIME_APPROXIMATE = 2
+TIME_UNKNOWN = 3
+
+""" Signs. """
+ARIES = 1
+TAURUS = 2
+GEMINI = 3
+CANCER = 4
+LEO = 5
+VIRGO = 6
+LIBRA = 7
+SCORPIO = 8
+SAGITTARIUS = 9
+CAPRICORN = 10
+AQUARIUS = 11
+PISCES = 12
+
+""" Decans. """
+DECAN1 = 1
+DECAN2 = 2
+DECAN3 = 3
+
+""" Elements. """
+FIRE = 1
+EARTH = 2
+AIR = 3
+WATER = 4
+
+""" Modalities. """
+CARDINAL = 1
+FIXED = 2
+MUTABLE = 3
+
+""" Houses. """
+HOUSE = 2 * TYPE_MULTIPLIER
+HOUSE1 = HOUSE + 1
+HOUSE2 = HOUSE + 2
+HOUSE3 = HOUSE + 3
+HOUSE4 = HOUSE + 4
+HOUSE5 = HOUSE + 5
+HOUSE6 = HOUSE + 6
+HOUSE7 = HOUSE + 7
+HOUSE8 = HOUSE + 8
+HOUSE9 = HOUSE + 9
+HOUSE10 = HOUSE + 10
+HOUSE11 = HOUSE + 11
+HOUSE12 = HOUSE + 12
+
+""" Major chart angles. """
+ANGLE = 3 * TYPE_MULTIPLIER
+ASC = ANGLE + 1
+DESC = ANGLE + 2
+MC = ANGLE + 3
+IC = ANGLE + 4
+ARMC = ANGLE + 5
+
+""" Planets. """
+PLANET = 4 * TYPE_MULTIPLIER
+SUN = PLANET + 1
+MOON = PLANET + 2
+MERCURY = PLANET + 3
+VENUS = PLANET + 4
+TERRA = PLANET + 5
+MARS = PLANET + 6
+JUPITER = PLANET + 7
+SATURN = PLANET + 8
+URANUS = PLANET + 9
+NEPTUNE = PLANET + 10
+PLUTO = PLANET + 11
+
+""" Major asteroids. """
+ASTEROID = 5 * TYPE_MULTIPLIER
+CHIRON = ASTEROID + 1
+PHOLUS = ASTEROID + 2
+CERES = ASTEROID + 3
+PALLAS = ASTEROID + 4
+JUNO = ASTEROID + 5
+VESTA = ASTEROID + 6
+
+""" Main calculated points. """
+POINT = 6 * TYPE_MULTIPLIER
+NORTH_NODE = POINT + 1
+SOUTH_NODE = POINT + 2
+TRUE_NORTH_NODE = POINT + 3
+TRUE_SOUTH_NODE = POINT + 4
+VERTEX = POINT + 5
+LILITH = POINT + 6
+TRUE_LILITH = POINT + 7
+INTERPOLATED_LILITH = POINT + 8
+SYZYGY = POINT + 9
+PART_OF_FORTUNE = POINT + 10
+PART_OF_SPIRIT = POINT + 11
+PART_OF_EROS = POINT + 12
+
+""" Fixed stars. """
+FIXED_STAR = 7 * TYPE_MULTIPLIER
+
+""" Pre & post-natal eclipses. """
+ECLIPSE = 8 * TYPE_MULTIPLIER
+PRE_NATAL_SOLAR_ECLIPSE = ECLIPSE + 1
+PRE_NATAL_LUNAR_ECLIPSE = ECLIPSE + 2
+POST_NATAL_SOLAR_ECLIPSE = ECLIPSE + 3
+POST_NATAL_LUNAR_ECLIPSE = ECLIPSE + 4
+
+""" Eclipse types. """
+TOTAL = 1
+ANNULAR = 2
+PARTIAL = 3
+ANNULAR_TOTAL = 4
+PENUMBRAL = 5
+
+""" House systems. """
+ALCABITUS = 101
+AZIMUTHAL = 102
+CAMPANUS = 103
+EQUAL = 104
+KOCH = 105
+MERIDIAN = 106
+MORINUS = 107
+PLACIDUS = 108
+POLICH_PAGE = 109
+PORPHYRIUS = 110
+REGIOMONTANUS = 111
+VEHLOW_EQUAL = 112
+WHOLE_SIGN = 113
+PLANET_ON_FIRST = 1000
+SUN_ON_FIRST = PLANET_ON_FIRST + SUN
+MOON_ON_FIRST = PLANET_ON_FIRST + MOON
+MERCURY_ON_FIRST = PLANET_ON_FIRST + MERCURY
+VENUS_ON_FIRST = PLANET_ON_FIRST + VENUS
+MARS_ON_FIRST = PLANET_ON_FIRST + MARS
+JUPITER_ON_FIRST = PLANET_ON_FIRST + JUPITER
+SATURN_ON_FIRST = PLANET_ON_FIRST + SATURN
+URANUS_ON_FIRST = PLANET_ON_FIRST + URANUS
+NEPTUNE_ON_FIRST = PLANET_ON_FIRST + NEPTUNE
+PLUTO_ON_FIRST = PLANET_ON_FIRST + PLUTO
+
+""" Explicitly group our major object types. """
+ANGLES = (
+    ASC,
+    DESC,
+    MC,
+    IC,
+)
+
+PLANETS = (
+    SUN,
+    MOON,
+    MERCURY,
+    VENUS,
+    MARS,
+    JUPITER,
+    SATURN,
+    URANUS,
+    NEPTUNE,
+    PLUTO,
+)
+
+ASTEROIDS = (
+    CHIRON,
+    PHOLUS,
+    CERES,
+    PALLAS,
+    JUNO,
+    VESTA,
+)
+
+POINTS = (
+    NORTH_NODE,
+    SOUTH_NODE,
+    TRUE_NORTH_NODE,
+    TRUE_SOUTH_NODE,
+    VERTEX,
+    LILITH,
+    TRUE_LILITH,
+    INTERPOLATED_LILITH,
+    SYZYGY,
+    PART_OF_FORTUNE,
+    PART_OF_SPIRIT,
+    PART_OF_EROS,
+)
+
+NODES = (
+    NORTH_NODE,
+    SOUTH_NODE,
+    TRUE_NORTH_NODE,
+    TRUE_SOUTH_NODE,
+)
+
+""" Traditional sect planets. """
+SECT_PLANETS = (
+    SUN,
+    MOON,
+    MERCURY,
+    VENUS,
+    MARS,
+    JUPITER,
+    SATURN,
+)
+
+DAY_SECT_PLANETS = (
+    SUN,
+    JUPITER,
+    SATURN,
+)
+
+NIGHT_SECT_PLANETS = (
+    MOON,
+    VENUS,
+    MARS,
+)
+
+""" Time-dependent chart objects. """
+TIME_DEPENDENT_TYPES = (
+    HOUSE,
+    ANGLE,
+)
+
+TIME_DEPENDENT_POINTS = (
+    VERTEX,
+    PART_OF_FORTUNE,
+    PART_OF_SPIRIT,
+    PART_OF_EROS,
+)

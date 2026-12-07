@@ -1,0 +1,51 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "horoskopos"
+version = "0.1.0"
+description = "Kerykeion + Stellium + Immanuel merged onto one ephemeris core"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "AGPL-3.0-or-later"
+authors = [{ name = "Rasa", email = "rasakhosrofar@gmail.com" }]
+dependencies = [
+    # ephemeris engines (one Swiss Ephemeris binding; either dialect works via horoskopos._swe)
+    "pysweph>=2.10.3.3",
+    "libephemeris==4.1.0",
+    # kerykeion
+    "pydantic>=2.5",
+    "requests>=2.33.0",
+    "requests-cache>=1.2.1",
+    "certifi>=2026.10.18",
+    "urllib3>=2.8.0",
+    "simple-ascii-tables>=1.0.0",
+    "svg-polish>=1.0.1",
+    "typing-extensions>=4.12.2",
+    "tzdata>=2025.2",
+    # stellium
+    "pytz>=2024.1",
+    "timezonefinder>=6.5.0",   # immanuel pins ~=5.2 but only uses timezone_at(lat=, lng=), unchanged in 6.x
+    "geopy>=2.4.0",
+    "rich>=13.9.0",
+    "svgwrite>=1.4.3",
+    "pyyaml",
+    "typst",
+    # immanuel
+    "python-dateutil>=2.8.2",
+    # Independent MIT-licensed HEPH1 / DE441 astronomy core.
+    "numpy>=1.24",
+    "pyerfa>=2.0.1",
+]
+
+[project.optional-dependencies]
+analysis = ["pandas>=2.0.0"]
+dev = ["pytest>=8"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"*" = ["*"]
+"horoskopos_core" = ["dist/*.heph", "dist/*.json"]
